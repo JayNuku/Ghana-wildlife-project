@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* Brand tokens — mirror the "Brand" variables in the Figma redesign file. */
+@theme {
+  --color-forest-900: #0b2a17;
+  --color-forest-700: #14532d;
+  --color-forest-600: #1f6b3b;
+  --color-green-100: #e9f2ec;
+  --color-savanna: #f3e8d2;
+  --color-rainforest: #dcebdd;
+  --color-page: #f6f8f4;
+  --color-amber: #d97706;
+  --color-amber-dark: #b45309;
+  --color-amber-text: #92400e;
+  --color-gold: #fcd34d;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-on-dark: #d7e9dc;
+  --color-border-subtle: #e2efe7;
+  --color-border-strong: #a7c7b2;
+
+  --font-serif: "Newsreader Variable", Georgia, serif;
+  --font-sans: "Roboto", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Long-form article text (news posts) */
+.prose-article h2 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--color-forest-700);
+  margin: 2rem 0 0.75rem;
+}
+.prose-article p,
+.prose-article ul,
+.prose-article ol {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  margin: 0 0 1.25rem;
+}
+.prose-article ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.prose-article ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.prose-article a {
+  color: var(--color-forest-700);
+  text-decoration: underline;
+}
